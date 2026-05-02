@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jared Andrew Peck | E-Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #162040;
+    --navy-light: #1e2d52;
+    --accent: #4a9eff;
+    --accent-dim: #1a4a80;
+    --gold: #f5c842;
+    --gold-dim: #8a6d10;
+    --white: #f0f4ff;
+    --muted: #8898bb;
+    --card-bg: #111e36;
+    --border: rgba(74,158,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(74,158,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(74,158,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+
+  h1.hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.2rem, 3vw, 2.2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--accent-dim);
+    color: var(--accent);
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--navy);
+    padding: 0.8rem 1.8rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: #6db8ff; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--muted);
+    padding: 0.8rem 1.8rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(136,152,187,0.3);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-outline:hover { color: var(--white); border-color: var(--muted); }
+
+  /* SECTION STYLES */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2.section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+    margin: 0 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .about-text strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+  }
+
+  .edu-degree {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-school {
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .edu-details {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .edu-badge {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.6rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .edu-badge .gpa-label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 2rem; }
+
+  .exp-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .exp-card:hover { border-color: rgba(74,158,255,0.4); }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    gap: 1rem;
+  }
+
+  .exp-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-company {
+    font-size: 0.8rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    padding-top: 0.3rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.65;
+  }
+
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+    top: 0.15rem;
+  }
+
+  /* PROJECTS */
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .project-card:hover { border-color: rgba(74,158,255,0.4); }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle at bottom right, rgba(74,158,255,0.08), transparent 70%);
+  }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--navy-light);
+    color: var(--muted);
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+  }
+
+  .skill-group-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .skill-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* PORTFOLIO ITEMS */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .portfolio-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: default;
+  }
+
+  .portfolio-item:hover {
+    border-color: rgba(74,158,255,0.4);
+    transform: translateY(-3px);
+  }
+
+  .portfolio-icon {
+    width: 48px; height: 48px;
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+  }
+
+  .portfolio-item-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .portfolio-item-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .portfolio-status {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: auto;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+
+  .contact-text p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.88rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--accent); border-color: rgba(74,158,255,0.4); }
+
+  .contact-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 0.9rem 1.1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: rgba(74,158,255,0.5); }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: var(--muted); }
+
+  .contact-form textarea { min-height: 140px; resize: vertical; }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 100%;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent-dim);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 0 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .exp-header { flex-direction: column; gap: 0.25rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .edu-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">JAP</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">E-Portfolio · Applied Computer Science</p>
+  <h1 class="hero-name">Jared<br><em>Andrew</em> Peck</h1>
+  <p class="hero-title">Network Security & Endpoint Protection</p>
+  <p class="hero-desc">
+    Computer science student graduating 2026 from Point Park University, specializing in networking, security, and enterprise infrastructure with hands-on industry experience.
+  </p>
+  <div class="hero-tags">
+    <span class="tag">Microsoft Defender</span>
+    <span class="tag">Microsoft Intune</span>
+    <span class="tag">Active Directory</span>
+    <span class="tag">VMware</span>
+    <span class="tag">Network Security</span>
+    <span class="tag">3.7 GPA</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Get in Touch</a>
+    <a href="#experience" class="btn-outline">View Experience ↓</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">01 · About Me</p>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a fourth-year Computer Science student at <strong>Point Park University</strong> pursuing a B.S. in Applied Computer Science with a focus on Networking and Security, complemented by a minor in Accounting — a combination that gives me both technical depth and business context.
+      </p>
+      <p>
+        My passion lies in <strong>enterprise endpoint security</strong> and infrastructure management. Through my internship at Prime Support IT, I gained real-world experience onboarding devices to Microsoft Defender for Endpoint, managing compliance via Intune, and working directly with Microsoft Support to resolve complex security issues.
+      </p>
+      <p>
+        I'm detail-oriented, deadline-driven, and thrive in collaborative environments where I can translate complex security challenges into practical, scalable solutions.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <span class="stat-num">3.7</span>
+        <span class="stat-label">GPA</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">300+</span>
+        <span class="stat-label">Devices Managed</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">50%</span>
+        <span class="stat-label">Endpoint Onboarding</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">2026</span>
+        <span class="stat-label">Graduation Year</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">02 · Education</p>
+  <h2 class="section-title">Academic Background</h2>
+
+  <div class="edu-card">
+    <div>
+      <p class="edu-school">Point Park University · Pittsburgh, PA</p>
+      <h3 class="edu-degree">Bachelor of Science in Applied Computer Science</h3>
+      <p class="edu-details">
+        <strong style="color: var(--white);">Focus:</strong> Networking and Security<br>
+        <strong style="color: var(--white);">Minor:</strong> Accounting<br>
+        <strong style="color: var(--white);">Expected Graduation:</strong> 2026<br><br>
+        Relevant coursework includes enterprise server management, network architecture, cybersecurity principles, and database systems. Active participation in academic lab environments simulating real-world enterprise infrastructure.
+      </p>
+    </div>
+    <div class="edu-badge">
+      <span class="gpa-label">GPA</span>
+      3.7
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">03 · Experience</p>
+  <h2 class="section-title">Work History</h2>
+
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <h3 class="exp-role">Network Security Intern</h3>
+          <p class="exp-company">Prime Support IT</p>
+        </div>
+        <span class="exp-date">May – Aug 2025</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Onboarded 50% of client endpoints (150+ devices) to Microsoft Defender for Endpoint, improving overall security coverage and threat visibility across multiple client environments.</li>
+        <li>Collaborated directly with Microsoft Support to diagnose and resolve issues with enabling Attack Surface Reduction (ASR) rules, enhancing endpoint protection posture.</li>
+        <li>Managed and maintained security configurations for 300+ devices using Microsoft Intune and Defender for Endpoint, ensuring compliance with organizational policies.</li>
+        <li>Monitored device health, threat alerts, and compliance across multiple client environments, supporting proactive remediation and security hygiene.</li>
+        <li>Assisted in developing onboarding procedures and documenting security processes for future scalability.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <h3 class="exp-role">Cart Attendant</h3>
+          <p class="exp-company">ISS Facility Services</p>
+        </div>
+        <span class="exp-date">2023 – 2024</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Delivered excellent customer service by assisting with loading items and maintaining a safe, organized environment.</li>
+        <li>Managed efficient collection and return of carts, ensuring cleanliness and organization in high-traffic areas.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <h3 class="exp-role">Print and Marketing Associate</h3>
+          <p class="exp-company">Staples</p>
+        </div>
+        <span class="exp-date">2022 – 2023</span>
+      </div>
+      <ul class="exp-bullets">
+        <li>Assisted clients with custom print projects using Adobe Photoshop and Acrobat to meet design specifications and brand standards.</li>
+        <li>Managed multiple concurrent projects using ticketing systems, improving client satisfaction by delivering high-quality results on time.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">04 · Projects</p>
+  <h2 class="section-title">Academic & Lab Work</h2>
+
+  <div class="project-card">
+    <p class="project-num">PROJECT 01</p>
+    <h3 class="project-title">Enterprise WAN Simulation — VMware Lab</h3>
+    <p class="project-date">Jan 2024 – Jun 2025 · Point Park University (Academic)</p>
+    <p class="project-desc">
+      Designed and deployed a Wide Area Network using VMware, configuring Active Directory and DNS from the ground up. Built and managed multiple virtual machines to simulate a full enterprise environment, including VLAN segmentation, print and file servers, and WAN routing. Practiced real-world workflows including remote system administration, ticketing, and security hardening within a controlled lab setting.
+    </p>
+    <div class="project-tags">
+      <span class="project-tag">VMware</span>
+      <span class="project-tag">Active Directory</span>
+      <span class="project-tag">DNS</span>
+      <span class="project-tag">WAN Design</span>
+      <span class="project-tag">VLAN Segmentation</span>
+      <span class="project-tag">Windows Server</span>
+      <span class="project-tag">Security Hardening</span>
+    </div>
+  </div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">05 · Skills</p>
+  <h2 class="section-title">Technical Competencies</h2>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <p class="skill-group-title">Security & Endpoint</p>
+      <div class="skill-item"><span class="skill-dot"></span>Microsoft Defender for Endpoint</div>
+      <div class="skill-item"><span class="skill-dot"></span>Attack Surface Reduction (ASR)</div>
+      <div class="skill-item"><span class="skill-dot"></span>Endpoint Security Management</div>
+      <div class="skill-item"><span class="skill-dot"></span>Microsoft 365 Security</div>
+      <div class="skill-item"><span class="skill-dot"></span>Security Hardening</div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Infrastructure & Networking</p>
+      <div class="skill-item"><span class="skill-dot"></span>Microsoft Intune</div>
+      <div class="skill-item"><span class="skill-dot"></span>Active Directory</div>
+      <div class="skill-item"><span class="skill-dot"></span>Windows Server</div>
+      <div class="skill-item"><span class="skill-dot"></span>VLANs & Network Segmentation</div>
+      <div class="skill-item"><span class="skill-dot"></span>DNS & WAN Design</div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Tools & Platforms</p>
+      <div class="skill-item"><span class="skill-dot"></span>VMware</div>
+      <div class="skill-item"><span class="skill-dot"></span>AWS</div>
+      <div class="skill-item"><span class="skill-dot"></span>Docker</div>
+      <div class="skill-item"><span class="skill-dot"></span>SQL Server</div>
+      <div class="skill-item"><span class="skill-dot"></span>Git · Ubuntu · FTP</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PORTFOLIO ITEMS -->
+<section id="portfolio">
+  <p class="section-label">06 · Portfolio</p>
+  <h2 class="section-title">Portfolio Contents</h2>
+  <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 2.5rem; line-height: 1.7;">
+    The sections below represent the categories of materials available in this professional portfolio. Additional documents can be provided upon request.
+  </p>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <div class="portfolio-icon">📄</div>
+      <div>
+        <p class="portfolio-item-title">Resume</p>
+        <p class="portfolio-item-desc">Full professional resume detailing education, work history, technical skills, and academic projects. Available as PDF on request.</p>
+      </div>
+      <p class="portfolio-status">✓ Included</p>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-icon">🖥️</div>
+      <div>
+        <p class="portfolio-item-title">Projects & Presentations</p>
+        <p class="portfolio-item-desc">VMware enterprise lab documentation, network topology diagrams, and academic project presentations from Point Park University.</p>
+      </div>
+      <p class="portfolio-status">✓ Available on Request</p>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-icon">🔒</div>
+      <div>
+        <p class="portfolio-item-title">Security Documentation</p>
+        <p class="portfolio-item-desc">Onboarding procedures and security process documentation developed during the Prime Support IT internship for scalable endpoint deployment.</p>
+      </div>
+      <p class="portfolio-status">✓ Available on Request</p>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-icon">🎓</div>
+      <div>
+        <p class="portfolio-item-title">Certificates & Awards</p>
+        <p class="portfolio-item-desc">Academic achievements, coursework completions, and any professional certifications. Space reserved for ongoing credential additions.</p>
+      </div>
+      <p class="portfolio-status">↗ In Progress</p>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-icon">✍️</div>
+      <div>
+        <p class="portfolio-item-title">Writing Samples</p>
+        <p class="portfolio-item-desc">Technical writing samples including lab reports, security documentation, and process guides produced during academic and professional work.</p>
+      </div>
+      <p class="portfolio-status">✓ Available on Request</p>
+    </div>
+    <div class="portfolio-item">
+      <div class="portfolio-icon">⭐</div>
+      <div>
+        <p class="portfolio-item-title">Letters of Recommendation</p>
+        <p class="portfolio-item-desc">Professional and academic references available. Letters from supervisors and faculty can be provided upon request for employment or graduate school applications.</p>
+      </div>
+      <p class="portfolio-status">✓ Available on Request</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">07 · Contact</p>
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="contact-grid">
+    <div class="contact-text">
+      <p>
+        I'm actively seeking full-time opportunities in network security and IT infrastructure following my 2026 graduation. If you have a role, project, or collaboration in mind, I'd love to hear from you.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:japeck15501@gmail.com" class="contact-link">
+          <div>
+            <span class="contact-link-label">Email</span>
+            japeck15501@gmail.com
+          </div>
+        </a>
+        <a href="tel:8145218268" class="contact-link">
+          <div>
+            <span class="contact-link-label">Phone</span>
+            814-521-8268
+          </div>
+        </a>
+        <div class="contact-link">
+          <div>
+            <span class="contact-link-label">Location</span>
+            Pittsburgh, PA 15222
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea placeholder="Your message..."></textarea>
+      <button class="btn-primary" style="align-self: flex-start;" onclick="alert('To make this form functional, host this page and connect it to a form service like Formspree.')">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Jared Andrew Peck · All rights reserved</span>
+  <span class="footer-tag">Applied Computer Science · Point Park University</span>
+</footer>
+
+</body>
+</html>
